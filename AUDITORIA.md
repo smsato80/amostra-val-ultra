@@ -11,6 +11,22 @@
 - KVM2 conferido: `~/val-podologa` (V1/V2/V3, só os mesmos index.html) e `~/documentos-val` (documentos do projeto antigo). Nenhuma foto ou dado adicional encontrado lá.
 - **Endereço completo e horários de atendimento NÃO constam em nenhuma versão** e foram omitidos, conforme a regra. A página usa só "consultório fixo em Toyohashi".
 
+## Pesquisa no Instagram dela (adição do Minoru, 07/12/2026 15:13)
+
+Perfil lido em 07/12/2026 às 15:14 JST pelo conector oficial, sem nenhum contato (não segui, não curti, não comentei, não mandei mensagem):
+
+- **@podologaval_** · nome público atual: **"Podóloga Val | Vida em Passos Podologia"** · 3.470 seguidores · 385 posts · conta **privada**.
+- Bio atual dela: 16 anos de experiência; Foot Care Specialist; corte técnico de unhas; unhas encravadas; calosidades; manutenção; hidratação; Toyohashi, Japão. Link da bio: https://contate.me/podologaval
+- **Posts e destaques NÃO puderam ser lidos:** a conta é privada e os posts retornaram vazios pras contas conectadas. Seguir a conta pra ler estava fora da missão (seria contato). Os destaques não têm leitura disponível pra conta privada de terceiros.
+- **contate.me/podologaval:** a página é renderizada em JavaScript e a lista de links dela não pôde ser extraída neste ambiente (a API do serviço não foi identificada; o navegador local não alcança o domínio pelo proxy). Nenhum dado foi tirado de lá.
+- **Busca web complementar:** nenhum serviço, preço ou curso novo DELA apareceu. A maioria dos resultados era de OUTRA podóloga de Toyohashi (Fabyana Kudo, @podounhasjp), pessoa diferente, nada usado. Um post de Facebook de uma cliente (Marta Motoki, 13/07/2025) mostra a Val de uniforme vermelho escrito "PODÓLOGA VAL" atendendo sob luminária de aumento: foto de terceiro, com marca d'água da autora, NÃO usada na amostra. Um grupo de Facebook recomenda a Val em Toyohashi como excelente profissional (recomendação de terceiro, não é depoimento publicado por ela; não usado como depoimento).
+
+### Conflitos modelos antigos × Instagram
+
+- **Nenhum conflito de preço, serviço ou telefone foi encontrado.** O Instagram não expõe telefone nem preços publicamente (bio sem número; contato vai pro contate.me), então o WhatsApp 080-3043-8426 dos modelos segue como o único número com fonte.
+- A bio CONFIRMA os dados centrais dos modelos: 16 anos, Foot Care Specialist, Toyohashi e as mesmas famílias de serviço (unhas encravadas, calosidades, manutenção).
+- **Dado mais recente incorporado:** o nome público atual dela, "Vida em Passos Podologia", entrou na linha de crédito do rodapé da amostra ("Podóloga Val · Vida em Passos Podologia"). A foto de perfil atual dela (150×150) não foi usada: resolução baixa demais pro padrão da página, e o retrato real dos modelos é melhor.
+
 ## Fotos reais recuperadas (olhadas uma a uma)
 
 | Arquivo na amostra | Origem | SHA-256 | O que é |
