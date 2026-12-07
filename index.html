@@ -95,8 +95,8 @@ header .btn-cta{padding:9px 18px;font-size:13px}
 /* ============ HERO ============ */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#f8efdd;background:var(--vinho-noite);overflow:hidden}
 .hero .fundo{position:absolute;inset:0;overflow:hidden}
-.hero .fundo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.5;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
-@keyframes kenburns{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.17) translate(-1.6%,2.2%)}}
+.hero .fundo img{width:100%;height:100%;object-fit:cover;object-position:center 16%;opacity:.56;filter:saturate(.92) contrast(1.06) sepia(.14) brightness(1.03);animation:kenburns 38s linear infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.20) translate(-1.8%,2.4%)}}
 .grao{position:absolute;inset:-70px;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");animation:graoMove 1.15s steps(4) infinite}
 @keyframes graoMove{0%{transform:translate(0,0)}25%{transform:translate(-20px,12px)}50%{transform:translate(14px,-16px)}75%{transform:translate(-10px,-8px)}100%{transform:translate(0,0)}}
 .hero .grao{z-index:1}
@@ -139,6 +139,7 @@ html.fx .split.on .w i{transform:none}
 
 /* ============ SECOES ============ */
 section{position:relative}
+section[id]{scroll-margin-top:84px}
 .wrap{max-width:1280px;margin:0 auto;padding:110px 28px}
 .kicker{font-size:12px;font-weight:500;letter-spacing:.4em;text-transform:uppercase;color:var(--vinho-vivo)}
 .kicker::before{content:'';display:inline-block;width:44px;height:1px;background:var(--dourado);vertical-align:middle;margin-right:14px}
@@ -162,6 +163,11 @@ html.fx .cortina.in::after{transform:translateY(-101%)}
 html.fx .quadro rect{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.9s cubic-bezier(.6,.05,.3,1) .35s}
 html.fx .cortina.in .quadro rect{stroke-dashoffset:0}
 
+/* numeral de capitulo vazado (decorativo) */
+.cap-num{position:absolute;top:34px;right:4vw;font-family:var(--serif);font-weight:600;font-size:clamp(110px,15vw,200px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(126,34,51,.28);user-select:none;pointer-events:none;z-index:0}
+.cap-num.claro{-webkit-text-stroke-color:rgba(220,188,125,.30)}
+.wrap>.cap-num{z-index:0}
+section .wrap{position:relative}
 /* ============ SOBRE ============ */
 .sobre .grade{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
 .sobre .fantasma{font-family:var(--serif);font-weight:600;font-size:clamp(120px,17vw,220px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(126,34,51,.35);user-select:none}
@@ -356,7 +362,7 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="inicio">
-  <div class="fundo"><img src="assets/cuidado-3.jpg" alt="Consultório de podologia"></div>
+  <div class="fundo"><img src="assets/val.jpg" alt="Podóloga Val em seu jaleco vinho"></div>
   <div class="veu"></div>
   <div class="feixe"></div>
   <div class="grao" aria-hidden="true"></div>
@@ -415,11 +421,11 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
       </div>
       <div class="fotos">
         <figure data-plx="-0.03">
-          <div class="cortina alta"><img src="assets/cuidado-1.jpg" alt="Atendimento de podologia em andamento"></div>
+          <div class="cortina alta"><img src="assets/cuidado-1.jpg" alt="Atendimento de podologia em andamento"><svg class="quadro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" pathLength="100"></rect></svg></div>
           <figcaption>Foto ilustrativa</figcaption>
         </figure>
         <figure data-plx="0.05">
-          <div class="cortina baixa"><img src="assets/cuidado-2.jpg" alt="Escalda-pés em consultório"></div>
+          <div class="cortina baixa"><img src="assets/cuidado-2.jpg" alt="Escalda-pés em consultório"><svg class="quadro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" pathLength="100"></rect></svg></div>
           <figcaption>Foto ilustrativa</figcaption>
         </figure>
       </div>
@@ -430,7 +436,7 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
 <!-- ================= RETRATO ================= -->
 <section class="retrato">
   <div class="grade">
-    <div class="foto cortina"><div class="zoomwrap"><img src="assets/val.jpg" alt="Podóloga Val em seu jaleco vinho"></div><div class="grao" aria-hidden="true"></div><svg class="quadro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" pathLength="100"></rect></svg></div>
+    <div class="foto cortina" data-plx="-0.025"><div class="zoomwrap"><img src="assets/val.jpg" alt="Podóloga Val em seu jaleco vinho"></div><div class="grao" aria-hidden="true"></div><svg class="quadro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" pathLength="100"></rect></svg></div>
     <div class="texto">
       <p class="kicker rv">O retrato</p>
       <p class="frase rv" style="--d:.1s">Dezesseis anos de prática clínica, <em>um atendimento de cada vez.</em></p>
@@ -459,17 +465,18 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
 <!-- ================= VALORES ================= -->
 <section class="valores" id="valores">
   <div class="wrap">
+    <div class="cap-num claro" aria-hidden="true" data-plx="-0.05">02</div>
     <p class="kicker rv">Tabela de valores</p>
     <h2 class="rv" style="--d:.08s">Cuidados estéticos <em>dos pés</em></h2>
     <p class="nota rv" style="--d:.16s">Preços a partir de. Valores definitivos confirmados na consulta.</p>
     <div class="lista">
-      <div class="linha rv"><div class="n">01</div><div><h3>Cuidado Estético Simples</h3><p class="desc">Higienização, corte estético, suavização de áreas endurecidas e finalização.</p></div><div class="preco"><b>¥6.000</b><span>a partir de</span></div></div>
-      <div class="linha rv"><div class="n">02</div><div><h3>Unhas Sensíveis</h3><p class="desc">Cuidado especializado para casos delicados.</p><p class="obs">Órtese: a partir de ¥3.000 por sessão</p></div><div class="preco"><b>¥10.000</b><span>a partir de · curativo + 1 retorno</span></div></div>
-      <div class="linha rv"><div class="n">03</div><div><h3>Cuidado Infantil (0 a 12 anos)</h3><p class="desc">Corte, limpeza suave, curativo. Retorno gratuito em até 10 dias.</p></div><div class="preco"><b>¥3.000</b><span>a partir de</span></div></div>
-      <div class="linha rv"><div class="n">04</div><div><h3>Cuidado + 2 Órteses</h3><p class="desc">Atendimento completo + 2 órteses estéticas.</p><p class="obs">Recolocação se deslocar em até 3 dias</p></div><div class="preco"><b>¥7.500</b><span>a partir de</span></div></div>
-      <div class="linha rv"><div class="n">05</div><div><h3>Suavização Espessada</h3><p class="desc">Atendimento inicial + orientações para casa.</p></div><div class="preco"><b>¥8.000</b><span>a partir de · retorno ¥4.000</span></div></div>
-      <div class="linha rv"><div class="n">06</div><div><h3>Sessão Inicial Especial</h3><p class="desc">Avaliação completa, higienização, kit e orientações personalizadas.</p></div><div class="preco"><b>¥15.000</b><span>a partir de</span></div></div>
-      <div class="linha rv"><div class="n">07</div><div><h3>Sessão de Acompanhamento Estético</h3><p class="desc">Manutenção visual e acompanhamento da evolução ao longo do tempo.</p></div><div class="preco"><b>¥6.000</b><span>a partir de</span></div></div>
+      <div class="linha rv" style="--d:0.00s"><div class="n">01</div><div><h3>Cuidado Estético Simples</h3><p class="desc">Higienização, corte estético, suavização de áreas endurecidas e finalização.</p></div><div class="preco"><b>¥6.000</b><span>a partir de</span></div></div>
+      <div class="linha rv" style="--d:0.07s"><div class="n">02</div><div><h3>Unhas Sensíveis</h3><p class="desc">Cuidado especializado para casos delicados.</p><p class="obs">Órtese: a partir de ¥3.000 por sessão</p></div><div class="preco"><b>¥10.000</b><span>a partir de · curativo + 1 retorno</span></div></div>
+      <div class="linha rv" style="--d:0.14s"><div class="n">03</div><div><h3>Cuidado Infantil (0 a 12 anos)</h3><p class="desc">Corte, limpeza suave, curativo. Retorno gratuito em até 10 dias.</p></div><div class="preco"><b>¥3.000</b><span>a partir de</span></div></div>
+      <div class="linha rv" style="--d:0.21s"><div class="n">04</div><div><h3>Cuidado + 2 Órteses</h3><p class="desc">Atendimento completo + 2 órteses estéticas.</p><p class="obs">Recolocação se deslocar em até 3 dias</p></div><div class="preco"><b>¥7.500</b><span>a partir de</span></div></div>
+      <div class="linha rv" style="--d:0.28s"><div class="n">05</div><div><h3>Suavização Espessada</h3><p class="desc">Atendimento inicial + orientações para casa.</p></div><div class="preco"><b>¥8.000</b><span>a partir de · retorno ¥4.000</span></div></div>
+      <div class="linha rv" style="--d:0.35s"><div class="n">06</div><div><h3>Sessão Inicial Especial</h3><p class="desc">Avaliação completa, higienização, kit e orientações personalizadas.</p></div><div class="preco"><b>¥15.000</b><span>a partir de</span></div></div>
+      <div class="linha rv" style="--d:0.42s"><div class="n">07</div><div><h3>Sessão de Acompanhamento Estético</h3><p class="desc">Manutenção visual e acompanhamento da evolução ao longo do tempo.</p></div><div class="preco"><b>¥6.000</b><span>a partir de</span></div></div>
     </div>
     <div class="rodape-lista rv">
       <p>Consultório fixo em Toyohashi · Atendimento em português</p>
@@ -481,6 +488,7 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
 <!-- ================= CURSOS ================= -->
 <section class="cursos" id="cursos">
   <div class="wrap">
+    <div class="cap-num" aria-hidden="true" data-plx="-0.05">03</div>
     <p class="kicker rv">Formação profissional</p>
     <h2 class="rv" style="--d:.08s">Aprenda com quem <em>faz de verdade</em></h2>
 
@@ -531,7 +539,8 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
 <!-- ================= CONTATO ================= -->
 <section class="contato" id="contato">
   <div class="wrap">
-    <div class="cartao-logo rv"><img src="assets/logo.png" alt="Logo da Podóloga Val"></div>
+    <div class="cap-num claro" aria-hidden="true" data-plx="-0.04">04</div>
+    <div class="cartao-logo rv" data-plx="0.03"><img src="assets/logo.png" alt="Logo da Podóloga Val"></div>
     <h2 class="rv" style="--d:.08s">Seus pés merecem <em>cuidado de verdade</em></h2>
     <p class="rv" style="--d:.16s">Atendimento em português, consultório fixo em Toyohashi. Uma mensagem é tudo que você precisa.</p>
     <div class="acoes rv" style="--d:.24s">
@@ -811,7 +820,7 @@ window.__introVivo = true;
     }
 
     if(fino){
-      document.querySelectorAll('.btn-cta, .btn-whats, .btn-vinho').forEach(function(btn){
+      document.querySelectorAll('.btn-cta, .btn-whats, .btn-vinho, .btn-linha').forEach(function(btn){
         btn.addEventListener('pointermove', function(e){
           var r = btn.getBoundingClientRect();
           var x = (e.clientX - (r.left + r.width / 2)) * 0.26;
