@@ -185,3 +185,26 @@ Dani v2, sem mudar a direção de arte nem os fatos. Base: o rebuild acima
 - SHA-256 servido (curl na URL pública) = SHA-256 da cópia validada:
   eb32da5696329e6e18cf3da5f541ef5fd61f2ef35cf7027387d9b0e6f60bbb08 (51.171 bytes).
 - Nenhum contato com a Val. Nenhum registro no funil.
+
+## Rodada de elevação (07/12/2026, ordem do Minoru)
+
+Subiu o degrau que faltava, sem tocar em conteúdo, layout, identidade, abertura nem nos arquivos protegidos:
+
+1. **Hero cinematográfico:** o fundo do hero passou a ser o retrato real dela (`assets/val.jpg`, byte a byte o mesmo arquivo protegido), tratado só por CSS (saturação .92, contraste 1.06, sépia .14, brilho 1.03, posição central 16%), com zoom Ken Burns lento e constante (38s, linear, alternate, escala 1.02 a 1.20) e o grão de filme já existente sobre a imagem.
+2. **Rolagem suave com inércia:** módulo próprio já presente conferido e mantido (só ponteiro fino, sem reduced-motion, ressincroniza em âncora/teclado/toque sem prender); âncoras ganharam `scroll-margin-top: 84px` pra não parar sob o cabeçalho fixo.
+3. **Transições coreografadas:** parallax em camadas ampliado (retrato, cartão da logo e numerais de capítulo somados às fotos do Sobre e ao conteúdo do hero, velocidades distintas), entradas das linhas da tabela de valores encadeadas com atrasos progressivos (0 a .42s).
+4. **Cursor e microdetalhes:** cursor dourado existente conferido (só `pointer: fine`, reage em links/botões); botões magnéticos estendidos ao botão de linha do hero; molduras douradas que se desenham (`.quadro`, mesma técnica da abertura) adicionadas às duas fotos do Sobre; numerais de capítulo vazados decorativos (`02` Valores, `03` Cursos, `04` Contato, `aria-hidden`) somados ao `16` que já existia no Sobre.
+
+### Provas desta rodada
+
+- **Texto visível:** diff contra a versão anterior = ZERO, exceto os numerais decorativos `02/03/04` (`aria-hidden`) do item 4.
+- **Arquivos protegidos:** SHA-256 inalterados: `val.jpg` 314fbee2..., `curso-elite.jpg` 448ee919..., `logo.png` 16f38f2d... (nenhum asset foi republicado).
+- **Zoom contínuo do hero:** transform computado da imagem medido em dois momentos: escala 1.0402 (t≈4s) e 1.0603 (t≈7s), progressão constante.
+- **Teste do salto:** 0 elementos presos em opacidade menor que 1 em 1280, 390 e 360.
+- **Overflow:** 0 nas três larguras (1280/390/360).
+- **Capturas de página inteira** em 1280/390/360 e de rolagem intermediária, todas olhadas uma a uma.
+- **Contraste do título do hero:** 11,72:1 medido sobre amostra de pixels do fundo com véu.
+- **prefers-reduced-motion:** 0 presos, overflow 0, parallax/inércia/zoom desativados pelo CSS global (duração .01ms, 1 iteração) e pelos módulos JS.
+- **Sem JS:** página legível por inteiro (texto completo no DOM; a abertura some pela própria animação CSS aos 5,2s).
+- **Grep de travessão:** "—" = 0.
+- **Abertura:** intocada (nenhuma linha do bloco `#intro` foi alterada).
