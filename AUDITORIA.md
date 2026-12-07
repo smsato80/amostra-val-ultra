@@ -2,7 +2,7 @@
 
 - **URL pública:** https://smsato80.github.io/amostra-val-ultra/
 - **Repo:** smsato80/amostra-val-ultra
-- **SHA-256 do HTML servido = local:** `129dfd7630f9e8d8c73ac24067d0c6967182e6043f2a21c6a165f544459f2981` (conferido por curl após a última publicação)
+- **SHA-256 do HTML servido = local:** `c9d4f3f26dcf1c35ac52e668b8690f3ef7402636ade66ed8106094cf0825ed30` (conferido por curl após a última publicação, 07/12/2026; a bateria de validações visuais rodou sobre a versão imediatamente anterior, `129dfd76...`, e a única diferença entre as duas é a linha de texto do rodapé com o nome "Vida em Passos Podologia", reconferida no HTML servido)
 - **Data:** 07/12/2026 · Construída a pedido do Minoru. NENHUM contato com a Val. Não registrada no funil.
 
 ## Fontes dos dados (só modelos antigos dela, nada inventado)
