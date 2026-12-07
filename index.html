@@ -83,20 +83,23 @@ header .logo-txt b{display:block;font-family:var(--serif);font-weight:600;font-s
 header .logo-txt span{font-size:10px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;opacity:.75}
 header nav{display:flex;gap:30px}
 header nav a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;position:relative;padding:4px 0}
-header nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--dourado-claro);transition:width .35s ease}
+header nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--dourado-claro);transition:width .38s cubic-bezier(.22,.8,.28,1)}
 header nav a:hover::after{width:100%}
 header.scrolled{background:rgba(250,245,236,.97);color:var(--tinta);box-shadow:0 10px 34px rgba(42,8,17,.13)}
 header.scrolled nav a::after{background:var(--vinho-vivo)}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;letter-spacing:.08em;border-radius:999px;transition:transform .3s ease,box-shadow .3s ease,background .3s ease}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;letter-spacing:.08em;border-radius:999px;transition:transform .38s cubic-bezier(.22,.8,.28,1),box-shadow .38s cubic-bezier(.22,.8,.28,1),background .3s ease}
 .btn-cta{background:var(--dourado);color:#2a1503;padding:11px 22px;font-size:14px;box-shadow:0 8px 22px rgba(179,135,63,.35)}
 .btn-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(179,135,63,.45)}
 header .btn-cta{padding:9px 18px;font-size:13px}
 
 /* ============ HERO ============ */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#f8efdd;background:var(--vinho-noite);overflow:hidden}
-.hero .fundo{position:absolute;inset:0}
-.hero .fundo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.5;animation:kenburns 22s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.13)}}
+.hero .fundo{position:absolute;inset:0;overflow:hidden}
+.hero .fundo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.5;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.17) translate(-1.6%,2.2%)}}
+.grao{position:absolute;inset:-70px;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");animation:graoMove 1.15s steps(4) infinite}
+@keyframes graoMove{0%{transform:translate(0,0)}25%{transform:translate(-20px,12px)}50%{transform:translate(14px,-16px)}75%{transform:translate(-10px,-8px)}100%{transform:translate(0,0)}}
+.hero .grao{z-index:1}
 .hero .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,5,11,.82) 0%,rgba(42,8,17,.55) 42%,rgba(28,5,11,.93) 100%)}
 .hero .feixe{position:absolute;top:-22%;left:56%;width:34vmax;height:150%;background:linear-gradient(90deg,transparent,rgba(230,196,128,.13),transparent);transform:rotate(17deg);filter:blur(6px);pointer-events:none;animation:feixeMove 9s ease-in-out infinite alternate}
 @keyframes feixeMove{from{opacity:.5;transform:rotate(17deg) translateX(-3%)}to{opacity:1;transform:rotate(17deg) translateX(4%)}}
@@ -153,6 +156,12 @@ html.fx .cortina::after{content:'';position:absolute;inset:0;background:var(--vi
 html.fx .cortina.in img{transform:scale(1)}
 html.fx .cortina.in::after{transform:translateY(-101%)}
 
+/* moldura dourada que se desenha (mesma tecnica da abertura: pathLength, sem vector-effect) */
+.quadro{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none;z-index:4}
+.quadro rect{fill:none;stroke:var(--dourado-claro);stroke-width:.45;opacity:.95}
+html.fx .quadro rect{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.9s cubic-bezier(.6,.05,.3,1) .35s}
+html.fx .cortina.in .quadro rect{stroke-dashoffset:0}
+
 /* ============ SOBRE ============ */
 .sobre .grade{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
 .sobre .fantasma{font-family:var(--serif);font-weight:600;font-size:clamp(120px,17vw,220px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(126,34,51,.35);user-select:none}
@@ -169,7 +178,10 @@ html.fx .cortina.in::after{transform:translateY(-101%)}
 /* ============ RETRATO ============ */
 .retrato{background:var(--vinho-noite);color:#f6ecda;overflow:hidden}
 .retrato .grade{display:grid;grid-template-columns:.92fr 1.08fr;min-height:92svh}
-.retrato .foto{position:relative;min-height:520px}
+.retrato .foto{position:relative;min-height:520px;overflow:hidden}
+.retrato .foto .zoomwrap{position:absolute;inset:0;animation:zoomLento 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes zoomLento{from{transform:scale(1)}to{transform:scale(1.09)}}
+.retrato .foto .grao{z-index:1}
 .retrato .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .retrato .foto::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(42,8,17,.55));z-index:2}
 .retrato .texto{display:flex;flex-direction:column;justify-content:center;padding:90px 70px 90px 76px;position:relative}
@@ -197,7 +209,7 @@ html.fx .cortina.in::after{transform:translateY(-101%)}
 .valores h2 em{color:var(--dourado-claro)}
 .valores .nota{margin-top:14px;color:rgba(246,236,218,.75);font-size:15px}
 .lista{margin-top:56px;border-top:1px solid rgba(220,188,125,.4)}
-.linha{display:grid;grid-template-columns:86px 1fr auto;gap:26px;align-items:baseline;padding:30px 6px;border-bottom:1px solid rgba(246,236,218,.14);transition:background .35s ease,padding-left .35s ease}
+.linha{display:grid;grid-template-columns:86px 1fr auto;gap:26px;align-items:baseline;padding:30px 6px;border-bottom:1px solid rgba(246,236,218,.14);transition:background .38s cubic-bezier(.22,.8,.28,1),padding-left .38s cubic-bezier(.22,.8,.28,1)}
 .linha>*{min-width:0}
 .linha:hover{background:rgba(250,245,236,.05);padding-left:16px}
 .linha .n{font-family:var(--serif);font-style:italic;font-size:32px;color:var(--dourado-claro)}
@@ -224,7 +236,7 @@ html.fx .cortina.in::after{transform:translateY(-101%)}
 .painel-elite li::before{content:'';position:absolute;left:2px;top:15px;width:7px;height:7px;background:var(--dourado);transform:rotate(45deg)}
 .painel-elite .detalhes{margin-top:24px;font-size:14px;line-height:1.9;color:var(--dourado-claro)}
 .painel-elite .btn{margin-top:28px}
-.painel .cartaz{min-height:420px}
+.painel .cartaz{min-height:420px;position:relative}
 .painel .cartaz img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .painel-basico{margin-top:26px;border:1px solid var(--linha);border-radius:6px;background:#fffdf8;display:grid;grid-template-columns:1.2fr .8fr;gap:0;overflow:hidden}
 .painel-basico .miolo{padding:48px 52px}
@@ -255,6 +267,14 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
 .wa-flutua{position:fixed;right:20px;bottom:20px;z-index:105;width:58px;height:58px;border-radius:50%;background:#1faa55;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(20,90,45,.4);transition:transform .3s ease}
 .wa-flutua:hover{transform:translateY(-3px) scale(1.04)}
 .wa-flutua svg{width:30px;height:30px;fill:#fff}
+
+/* ============ CURSOR DOURADO (acessório: o cursor do sistema continua visível) ============ */
+.cursor-anel{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(179,135,63,.8);border-radius:50%;pointer-events:none;z-index:300;opacity:0;transition:opacity .35s ease,width .25s cubic-bezier(.22,.8,.28,1),height .25s cubic-bezier(.22,.8,.28,1),margin .25s cubic-bezier(.22,.8,.28,1),background-color .25s ease}
+.cursor-anel.vis{opacity:1}
+.cursor-anel.sobre{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(179,135,63,.10)}
+.cursor-ponto{position:fixed;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--dourado);pointer-events:none;z-index:300;opacity:0;transition:opacity .35s ease}
+.cursor-ponto.vis{opacity:1}
+@media (hover: none), (pointer: coarse){.cursor-anel,.cursor-ponto{display:none}}
 
 /* ============ RESPONSIVO ============ */
 @media (max-width:1020px){
@@ -339,6 +359,7 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
   <div class="fundo"><img src="assets/cuidado-3.jpg" alt="Consultório de podologia"></div>
   <div class="veu"></div>
   <div class="feixe"></div>
+  <div class="grao" aria-hidden="true"></div>
   <div class="dentro">
     <p class="kicker rv">Foot Care Specialist · Toyohashi, Aichi</p>
     <h1 class="split" id="tituloHero"><span class="w"><i style="--d:.05s">Seus</i></span> <span class="w"><i style="--d:.14s">pés</i></span> <span class="w"><i style="--d:.23s">merecem</i></span><br><span class="w"><i style="--d:.36s">cuidado</i></span> <span class="w"><i style="--d:.45s">de</i></span> <span class="w"><i style="--d:.54s"><em>verdade.</em></i></span></h1>
@@ -380,7 +401,7 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
   <div class="wrap">
     <div class="grade">
       <div>
-        <div class="fantasma" aria-hidden="true">16</div>
+        <div class="fantasma" aria-hidden="true" data-plx="-0.07">16</div>
         <p class="kicker rv">Sobre mim</p>
         <h2 class="rv" style="--d:.08s">Quem cuida <em>dos seus pés</em></h2>
         <p class="rv" style="--d:.16s">Com 16 anos dedicados à saúde e estética dos pés, ofereço atendimento técnico e humano para a comunidade brasileira em Toyohashi e toda a região de Aichi.</p>
@@ -393,11 +414,11 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
         </div>
       </div>
       <div class="fotos">
-        <figure>
+        <figure data-plx="-0.03">
           <div class="cortina alta"><img src="assets/cuidado-1.jpg" alt="Atendimento de podologia em andamento"></div>
           <figcaption>Foto ilustrativa</figcaption>
         </figure>
-        <figure>
+        <figure data-plx="0.05">
           <div class="cortina baixa"><img src="assets/cuidado-2.jpg" alt="Escalda-pés em consultório"></div>
           <figcaption>Foto ilustrativa</figcaption>
         </figure>
@@ -409,7 +430,7 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
 <!-- ================= RETRATO ================= -->
 <section class="retrato">
   <div class="grade">
-    <div class="foto cortina"><img src="assets/val.jpg" alt="Podóloga Val em seu jaleco vinho"></div>
+    <div class="foto cortina"><div class="zoomwrap"><img src="assets/val.jpg" alt="Podóloga Val em seu jaleco vinho"></div><div class="grao" aria-hidden="true"></div><svg class="quadro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" pathLength="100"></rect></svg></div>
     <div class="texto">
       <p class="kicker rv">O retrato</p>
       <p class="frase rv" style="--d:.1s">Dezesseis anos de prática clínica, <em>um atendimento de cada vez.</em></p>
@@ -483,7 +504,7 @@ footer .cred{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:u
         <p class="detalhes">2 meses · 8 dias de curso<br>Aulas durante a semana ou fim de semana · Das 9h às 15h<br>Entrada de ¥100 mil + 4x · Vagas limitadas</p>
         <a class="btn btn-cta" href="https://wa.me/818030438426?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20curso%20Pedicure%20de%20Elite." target="_blank" rel="noopener">Quero me inscrever</a>
       </div>
-      <div class="cartaz cortina tilt"><img src="assets/curso-elite.jpg" alt="Cartaz do curso Pedicure de Elite com a Podóloga Val"><span class="brilho"></span></div>
+      <div class="cartaz cortina tilt"><img src="assets/curso-elite.jpg" alt="Cartaz do curso Pedicure de Elite com a Podóloga Val"><span class="brilho"></span><svg class="quadro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.2" y="1.2" width="97.6" height="97.6" pathLength="100"></rect></svg></div>
     </div>
 
     <div class="painel-basico rv">
@@ -649,6 +670,162 @@ window.__introVivo = true;
         el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
       });
     }
+  }catch(e){}
+})();
+</script>
+
+<div class="cursor-anel" id="cursorAnel" aria-hidden="true"></div>
+<div class="cursor-ponto" id="cursorPonto" aria-hidden="true"></div>
+
+<script>
+/* ============ ROLAGEM SUAVE COM INERCIA (modulo proprio, isolado) ============
+   So roda com ponteiro fino e sem reduced-motion. Rolagem externa (teclado,
+   barra, ancora, salto programatico) ressincroniza sem brigar: o modulo nunca
+   prende ancoras nem o salto dos reveals. */
+(function(){
+  try{
+    var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fino = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if(reduz || !fino) return;
+    var alvo = window.scrollY || 0;
+    var atual = alvo;
+    var rodando = false;
+    var ger = 0;
+    function maxY(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+    function laco(minhaGer){
+      if(minhaGer !== ger){ rodando = false; return; }
+      var dif = alvo - atual;
+      if(Math.abs(dif) < 0.4){
+        atual = alvo;
+        window.scrollTo({top: atual, behavior: 'instant'});
+        rodando = false;
+        return;
+      }
+      atual += dif * 0.135;
+      window.scrollTo({top: atual, behavior: 'instant'});
+      requestAnimationFrame(function(){ laco(minhaGer); });
+    }
+    function iniciar(){
+      if(rodando) return;
+      rodando = true;
+      var g = ger;
+      requestAnimationFrame(function(){ laco(g); });
+    }
+    function soltar(){
+      ger++;
+      rodando = false;
+      var y = window.scrollY || 0;
+      alvo = y; atual = y;
+    }
+    window.addEventListener('wheel', function(e){
+      if(e.ctrlKey) return;
+      if(document.documentElement.classList.contains('intro-lock')) return;
+      var d = e.deltaY || 0;
+      if(e.deltaMode === 1) d *= 16;
+      else if(e.deltaMode === 2) d *= window.innerHeight;
+      if(!d) return;
+      e.preventDefault();
+      alvo = Math.min(Math.max(alvo + d, 0), maxY());
+      iniciar();
+    }, {passive: false});
+    window.addEventListener('scroll', function(){
+      if(rodando) return;
+      var y = window.scrollY || 0;
+      alvo = y; atual = y;
+    }, {passive: true});
+    ['keydown', 'touchstart', 'pointerdown'].forEach(function(ev){
+      window.addEventListener(ev, function(){ if(rodando) soltar(); }, {passive: true});
+    });
+    window.addEventListener('resize', function(){ alvo = Math.min(alvo, maxY()); });
+  }catch(e){}
+})();
+</script>
+
+<script>
+/* ============ PARALLAX, CURSOR DOURADO E BOTOES MAGNETICOS (isolado) ============ */
+(function(){
+  try{
+    var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduz) return;
+    var fino = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var itens = Array.prototype.slice.call(document.querySelectorAll('[data-plx]'));
+    var heroDentro = document.querySelector('.hero .dentro');
+    var anel = document.getElementById('cursorAnel');
+    var ponto = document.getElementById('cursorPonto');
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    var ax = mx, ay = my, mouseOk = false;
+    var pedido = false;
+
+    function atualizar(){
+      pedido = false;
+      var vh = window.innerHeight;
+      var y = window.scrollY || 0;
+      if(heroDentro){
+        var hy = Math.min(y, vh);
+        heroDentro.style.transform = 'translate3d(0,' + (hy * -0.10).toFixed(1) + 'px,0)';
+        heroDentro.style.opacity = String(Math.max(0.12, 1 - y / (vh * 1.05)));
+      }
+      for(var i = 0; i < itens.length; i++){
+        var el = itens[i];
+        var r = el.getBoundingClientRect();
+        if(r.bottom < -240 || r.top > vh + 240) continue;
+        var d = (r.top + r.height / 2) - vh / 2;
+        var sp = parseFloat(el.getAttribute('data-plx')) || 0;
+        var lim = el.hasAttribute('data-plx-scale') ? 18 : 56;
+        var ty = Math.max(-lim, Math.min(lim, d * sp));
+        var sc = el.getAttribute('data-plx-scale');
+        el.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0)' + (sc ? ' scale(' + sc + ')' : '');
+      }
+      if(fino && anel && mouseOk){
+        ax += (mx - ax) * 0.2;
+        ay += (my - ay) * 0.2;
+        anel.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px)';
+        if(Math.abs(mx - ax) > 0.4 || Math.abs(my - ay) > 0.4) pedir();
+      }
+    }
+    function pedir(){
+      if(pedido) return;
+      pedido = true;
+      requestAnimationFrame(atualizar);
+    }
+    window.addEventListener('scroll', pedir, {passive: true});
+    window.addEventListener('resize', pedir);
+
+    if(fino && anel && ponto){
+      window.addEventListener('pointermove', function(e){
+        mx = e.clientX; my = e.clientY; mouseOk = true;
+        ponto.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+        anel.classList.add('vis');
+        ponto.classList.add('vis');
+        pedir();
+      }, {passive: true});
+      document.addEventListener('pointerover', function(e){
+        var interativo = (e.target && e.target.closest) ? e.target.closest('a, button, .tilt') : null;
+        anel.classList.toggle('sobre', !!interativo);
+      }, {passive: true});
+      document.addEventListener('mouseleave', function(){
+        anel.classList.remove('vis');
+        ponto.classList.remove('vis');
+        mouseOk = false;
+      });
+    }
+
+    if(fino){
+      document.querySelectorAll('.btn-cta, .btn-whats, .btn-vinho').forEach(function(btn){
+        btn.addEventListener('pointermove', function(e){
+          var r = btn.getBoundingClientRect();
+          var x = (e.clientX - (r.left + r.width / 2)) * 0.26;
+          var yy = (e.clientY - (r.top + r.height / 2)) * 0.34;
+          x = Math.max(-12, Math.min(12, x));
+          yy = Math.max(-8, Math.min(8, yy));
+          btn.style.transform = 'translate(' + x.toFixed(1) + 'px,' + yy.toFixed(1) + 'px)';
+        });
+        btn.addEventListener('pointerleave', function(){ btn.style.transform = ''; });
+      });
+    }
+
+    pedir();
+    setTimeout(pedir, 3800);
   }catch(e){}
 })();
 </script>
