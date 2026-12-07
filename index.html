@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Podóloga Val · Seus pés merecem · Toyohashi</title>
+<meta name="description" content="Podóloga Val em Toyohashi, Aichi. 16 anos de experiência, atendimento em português, materiais 100% descartáveis. Cursos Pedicure de Elite e Domínio dos Pés.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#33523f; --sage-deep:#243b2d; --sage-soft:#e7ede4;
+  --paper:#f7f3ec; --paper-2:#efe8dc; --ink:#26302a; --ink-soft:#5a665e;
+  --wine:#8e2f43; --wine-deep:#732536; --gold:#b3874a; --line:#ddd3c2;
+  --card:#fffdf8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1160px,92%);margin:0 auto}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.12}
+.kicker{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);font-weight:700}
+.sec{padding:clamp(64px,9vw,110px) 0}
+.sec-head{max-width:640px;margin-bottom:clamp(30px,5vw,52px)}
+.sec-head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-top:10px;color:var(--sage-deep)}
+.sec-head p{color:var(--ink-soft);margin-top:12px}
+
+/* progresso de leitura */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--wine));z-index:200}
+
+/* cabeçalho */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:#f7f3ec;border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:14px;padding:10px 0}
+.hbar img{width:44px;height:44px;object-fit:contain}
+.hname{font-family:'Fraunces',serif;font-size:1.25rem;color:var(--sage-deep);line-height:1}
+.hname small{display:block;font-family:'Public Sans',sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);margin-top:3px}
+nav{margin-left:auto;display:flex;gap:26px;font-size:.92rem;font-weight:600}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--wine)}
+.hcta{margin-left:8px;background:var(--sage);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.hcta:hover{background:var(--sage-deep)}
+@media(max-width:760px){nav{display:none}}
+
+/* hero */
+.hero{padding:calc(76px + clamp(30px,6vw,70px)) 0 clamp(50px,7vw,80px);background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 100%);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.3rem);color:var(--sage-deep)}
+.hero h1 em{font-style:italic;color:var(--wine)}
+.hero .sub{margin-top:18px;font-size:1.08rem;color:var(--ink-soft);max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:999px;font-size:1rem}
+.btn-wa{background:#2e7d4f;color:#fff}
+.btn-wa:hover{background:#256b42}
+.btn-ghost{border:1.5px solid var(--sage);color:var(--sage-deep)}
+.btn-ghost:hover{background:var(--sage-soft)}
+.stats{display:flex;gap:clamp(20px,4vw,44px);margin-top:38px;flex-wrap:wrap}
+.stat b{font-family:'Fraunces',serif;font-size:2rem;color:var(--sage-deep);display:block;line-height:1}
+.stat span{font-size:.82rem;color:var(--ink-soft);letter-spacing:.04em}
+.hero-photo{position:relative}
+.photo-frame{position:relative;border-radius:190px 190px 22px 22px;overflow:hidden;box-shadow:0 30px 60px rgba(36,59,45,.22)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.kb{animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+.beam{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,246,220,.35) 48%,transparent 62%);transform:translateX(-120%);animation:beam 7s ease-in-out infinite;pointer-events:none}
+@keyframes beam{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.hero-badge{position:absolute;left:-14px;bottom:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 14px 30px rgba(36,59,45,.16);font-size:.88rem}
+.hero-badge b{color:var(--wine);font-family:'Fraunces',serif;font-size:1.05rem;display:block}
+
+/* letreiro */
+.marquee{background:var(--sage-deep);color:#e9e2d2;overflow:hidden;padding:13px 0;border-block:1px solid #1c2c21}
+.mq-track{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite}
+.mq-track span{padding:0 26px;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.mq-track i{color:var(--gold);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sobre */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,60px);align-items:center}
+@media(max-width:880px){.about-grid{grid-template-columns:1fr}}
+.about-photo{border-radius:22px;overflow:hidden;box-shadow:0 24px 48px rgba(36,59,45,.18)}
+.about-photo img{aspect-ratio:4/4.4;object-fit:cover;object-position:top;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:.85rem;font-weight:600;color:var(--sage-deep)}
+.about-txt p{color:var(--ink-soft);margin-top:14px}
+.about-txt p b{color:var(--ink)}
+
+/* diferenciais */
+.diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:980px){.diff-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.diff-grid{grid-template-columns:1fr}}
+.diff{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 22px}
+.diff .num{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:1rem}
+.diff h3{font-size:1.18rem;margin:10px 0 8px;color:var(--sage-deep)}
+.diff p{font-size:.93rem;color:var(--ink-soft)}
+
+/* valores */
+.prices{background:var(--sage-deep);color:#f2ecdd}
+.prices .sec-head h2{color:#f7f3ec}
+.prices .sec-head p{color:#c9cfc0}
+.prices .kicker{color:var(--gold)}
+.price-list{border-top:1px solid rgba(242,236,221,.22)}
+.prow{display:grid;grid-template-columns:56px 1fr auto;gap:18px;padding:24px 6px;border-bottom:1px solid rgba(242,236,221,.22);align-items:start}
+@media(max-width:640px){.prow{grid-template-columns:1fr;gap:6px}.pval{text-align:left}}
+.pnum{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:1.1rem;padding-top:4px}
+.prow h3{font-size:1.28rem;color:#f7f3ec}
+.prow p{color:#c9cfc0;font-size:.94rem;margin-top:5px;max-width:56ch}
+.ptag{display:inline-block;margin-top:8px;font-size:.8rem;border:1px solid rgba(242,236,221,.4);border-radius:999px;padding:3px 12px;color:#e9e2d2}
+.pval{font-family:'Fraunces',serif;font-size:1.5rem;color:#fff;white-space:nowrap;text-align:right}
+.pval small{display:block;font-family:'Public Sans',sans-serif;font-size:.75rem;color:#c9cfc0;letter-spacing:.05em}
+.prices .note{margin-top:22px;color:#c9cfc0;font-size:.92rem}
+.prices .btn-wa{margin-top:20px}
+
+/* cuidado */
+.care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:880px){.care-grid{grid-template-columns:1fr}}
+.care{border-radius:18px;overflow:hidden;position:relative;box-shadow:0 18px 36px rgba(36,59,45,.14)}
+.care img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.care figcaption{position:absolute;left:12px;bottom:12px;background:rgba(247,243,236,.92);color:var(--sage-deep);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+
+/* cursos */
+.course{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:.92fr 1.08fr;margin-bottom:26px;box-shadow:0 20px 44px rgba(36,59,45,.10)}
+@media(max-width:880px){.course{grid-template-columns:1fr}}
+.course-img{overflow:hidden}
+.course-img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.course-body{padding:clamp(26px,4vw,44px)}
+.course-body h3{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--sage-deep);margin-top:8px}
+.course-price{font-family:'Fraunces',serif;font-size:2rem;color:var(--wine);margin-top:12px}
+.course-price small{font-size:.85rem;font-family:'Public Sans',sans-serif;color:var(--ink-soft)}
+.course ul{list-style:none;margin-top:16px}
+.course li{padding:7px 0 7px 26px;position:relative;color:var(--ink-soft);border-bottom:1px dashed var(--line)}
+.course li:last-child{border-bottom:none}
+.course li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta span{background:var(--sage-soft);color:var(--sage-deep);border-radius:10px;padding:8px 13px;font-size:.85rem;font-weight:600}
+.course .btn{margin-top:22px}
+
+/* depoimentos */
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:880px){.dep-grid{grid-template-columns:1fr}}
+.dep{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px}
+.dep .stars{color:var(--gold);letter-spacing:3px;font-size:.95rem}
+.dep p{margin-top:12px;color:var(--ink);font-size:1rem}
+.dep footer{margin-top:16px;font-size:.88rem;color:var(--ink-soft)}
+.dep footer b{color:var(--sage-deep);display:block;font-size:.95rem}
+
+/* fechamento */
+.final{background:linear-gradient(150deg,var(--sage) 0%,var(--sage-deep) 70%);color:#f2ecdd;text-align:center}
+.final h2{font-size:clamp(2rem,5vw,3.2rem);color:#fff;max-width:20ch;margin:12px auto 0}
+.final p{color:#c9cfc0;margin:16px auto 0;max-width:48ch}
+.final .btn-wa{margin-top:30px;background:#fff;color:var(--sage-deep)}
+.final .btn-wa:hover{background:var(--paper-2)}
+footer.site{background:#1c2c21;color:#aebba9;padding:34px 0 110px;font-size:.9rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+footer.site a{color:#e9e2d2}
+.selo{width:100%;margin-top:18px;border-top:1px solid rgba(242,236,221,.18);padding-top:16px;color:#8fa188;font-size:.82rem}
+
+/* whatsapp flutuante */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:150;background:#2e7d4f;color:#fff;text-decoration:none;font-weight:700;padding:15px 22px;border-radius:999px;box-shadow:0 16px 34px rgba(30,90,55,.4);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+
+/* efeitos */
+.split .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.split .w i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.split.on .w i{transform:translateY(0)}
+html.fx .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+html.fx .rv.in{opacity:1;transform:none}
+html.fx .curtain{clip-path:inset(0 0 100% 0);transition:clip-path 1s ease}
+html.fx .curtain.in{clip-path:inset(0 0 0 0)}
+.tilt{transform-style:preserve-3d;will-change:transform}
+@media (prefers-reduced-motion: reduce){
+  .kb,.beam,.mq-track,.wa-float{animation:none}
+  .split .w i{transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <div class="wrap hbar">
+    <img src="assets/logo.png" alt="Logo Podóloga Val">
+    <div class="hname">Podóloga Val<small>Seus pés merecem</small></div>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#valores">Valores</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#depoimentos">Depoimentos</a>
+    </nav>
+    <a class="hcta" href="https://wa.me/818030438426" target="_blank" rel="noopener">Agendar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker rv">Foot Care Specialist · Toyohashi, Aichi</p>
+      <h1 class="split" style="margin-top:14px">Podóloga Val, <em>seus pés merecem</em> cuidado de verdade</h1>
+      <p class="sub rv">Há 16 anos devolvendo saúde e bem-estar. Atendimento em português, consultório fixo em Toyohashi.</p>
+      <div class="hero-cta rv">
+        <a class="btn btn-wa" href="https://wa.me/818030438426" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <a class="btn btn-ghost" href="#valores">Ver tabela de valores</a>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><b><span class="count" data-to="16">16</span></b><span>anos de experiência</span></div>
+        <div class="stat"><b>+<span class="count" data-to="500">500</span></b><span>pacientes atendidos</span></div>
+        <div class="stat"><b><span class="count" data-to="100">100</span>%</b><span>materiais descartáveis</span></div>
+      </div>
+    </div>
+    <div class="hero-photo rv">
+      <div class="photo-frame curtain">
+        <img class="kb" src="assets/val.jpg" alt="Podóloga Val em seu jaleco de trabalho">
+        <div class="beam"></div>
+      </div>
+      <div class="hero-badge"><b>16 anos</b>cuidando dos seus pés</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track" id="mq">
+    <span>Atendimento em português <i>·</i></span><span>Materiais 100% descartáveis <i>·</i></span><span>Consultório fixo em Toyohashi <i>·</i></span><span>16 anos de experiência <i>·</i></span><span>Biossegurança em cada atendimento <i>·</i></span>
+  </div>
+</div>
+
+<section class="sec" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-photo curtain rv"><img src="assets/val.jpg" alt="Retrato da Podóloga Val"></div>
+    <div class="about-txt">
+      <p class="kicker rv">Sobre mim</p>
+      <h2 class="serif rv" style="font-size:clamp(1.9rem,4.4vw,3rem);margin-top:10px;color:var(--sage-deep)">Quem cuida dos seus pés</h2>
+      <p class="rv">Com 16 anos dedicados à saúde e estética dos pés, ofereço atendimento técnico e humano para a comunidade brasileira em Toyohashi e toda a região de Aichi.</p>
+      <p class="rv">Materiais 100% descartáveis e biossegurança rigorosa em cada atendimento. Formo profissionais pelos cursos <b>Pedicure de Elite</b> e <b>Domínio dos Pés</b>.</p>
+      <div class="chips rv">
+        <span class="chip">Foot Care Specialist</span>
+        <span class="chip">16 anos</span>
+        <span class="chip">Toyohashi</span>
+        <span class="chip">Em português</span>
+        <span class="chip">Formadora</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker rv">Por que a Podóloga Val</p>
+      <h2 class="rv">A diferença que você sente</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff rv"><span class="num">01</span><h3>Atendimento em português</h3><p>Explique sua dor no seu idioma. Sem barreira.</p></div>
+      <div class="diff rv"><span class="num">02</span><h3>16 anos de experiência clínica</h3><p>Técnica apurada e olhar treinado desde o primeiro atendimento.</p></div>
+      <div class="diff rv"><span class="num">03</span><h3>Materiais 100% descartáveis</h3><p>Biossegurança aplicada. Material novo a cada atendimento.</p></div>
+      <div class="diff rv"><span class="num">04</span><h3>Consultório fixo em Toyohashi</h3><p>Ambiente higienizado. Chegue no horário combinado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec prices" id="valores">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker rv">Tabela de valores</p>
+      <h2 class="rv">Cuidados estéticos dos pés</h2>
+      <p class="rv">Preços a partir de. Valores definitivos confirmados na consulta.</p>
+    </div>
+    <div class="price-list">
+      <div class="prow rv"><span class="pnum">01</span><div><h3>Cuidado Estético Simples</h3><p>Higienização, corte estético, suavização de áreas endurecidas e finalização.</p></div><div class="pval">¥6.000<small>a partir de</small></div></div>
+      <div class="prow rv"><span class="pnum">02</span><div><h3>Unhas Sensíveis</h3><p>Cuidado especializado para casos delicados.</p><span class="ptag">Órtese: a partir de ¥3.000 por sessão</span></div><div class="pval">¥10.000<small>a partir de · curativo + 1 retorno</small></div></div>
+      <div class="prow rv"><span class="pnum">03</span><div><h3>Cuidado Infantil (0 a 12 anos)</h3><p>Corte, limpeza suave, curativo. Retorno gratuito em até 10 dias.</p></div><div class="pval">¥3.000<small>a partir de</small></div></div>
+      <div class="prow rv"><span class="pnum">04</span><div><h3>Cuidado + 2 Órteses</h3><p>Atendimento completo + 2 órteses estéticas.</p><span class="ptag">Recolocação se deslocar em até 3 dias</span></div><div class="pval">¥7.500<small>a partir de</small></div></div>
+      <div class="prow rv"><span class="pnum">05</span><div><h3>Suavização Espessada</h3><p>Atendimento inicial + orientações para casa.</p></div><div class="pval">¥8.000<small>a partir de · retorno ¥4.000</small></div></div>
+      <div class="prow rv"><span class="pnum">06</span><div><h3>Sessão Inicial Especial</h3><p>Avaliação completa, higienização, kit e orientações personalizadas.</p></div><div class="pval">¥15.000<small>a partir de</small></div></div>
+      <div class="prow rv"><span class="pnum">07</span><div><h3>Sessão de Acompanhamento Estético</h3><p>Manutenção visual e acompanhamento da evolução ao longo do tempo.</p></div><div class="pval">¥6.000<small>a partir de</small></div></div>
+    </div>
+    <p class="note rv">Consultório fixo em Toyohashi · Atendimento em português · Valores confirmados na consulta</p>
+    <a class="btn btn-wa rv" href="https://wa.me/818030438426" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker rv">O cuidado</p>
+      <h2 class="rv">Ambiente calmo, técnica precisa</h2>
+      <p class="rv">Cada atendimento segue o mesmo ritual: material novo, técnica cuidadosa e tempo para ouvir você.</p>
+    </div>
+    <div class="care-grid">
+      <figure class="care curtain rv"><img src="assets/cuidado-1.jpg" alt="Atendimento podológico com luvas, foto ilustrativa"><figcaption>Foto ilustrativa</figcaption></figure>
+      <figure class="care curtain rv"><img src="assets/cuidado-2.jpg" alt="Pés em imersão durante cuidado, foto ilustrativa"><figcaption>Foto ilustrativa</figcaption></figure>
+      <figure class="care curtain rv"><img src="assets/cuidado-3.jpg" alt="Cadeira de atendimento podológico, foto ilustrativa"><figcaption>Foto ilustrativa</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cursos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker rv">Formação profissional</p>
+      <h2 class="rv">Aprenda com quem faz de verdade</h2>
+    </div>
+
+    <article class="course rv">
+      <div class="course-img curtain"><img src="assets/curso-elite.jpg" alt="Cartaz do curso Pedicure de Elite com a Podóloga Val"></div>
+      <div class="course-body">
+        <p class="kicker">Formação avançada</p>
+        <h3>Pedicure de Elite</h3>
+        <p class="course-price">¥300.000 <small>investimento</small></p>
+        <ul>
+          <li>Tratar unha encravada com segurança</li>
+          <li>Realizar espiculaectomia corretamente</li>
+          <li>Fazer curativos podológicos eficazes</li>
+          <li>Tratar onicomicose, com montagem de protocolo</li>
+          <li>Remover calos e calosidades com técnica</li>
+          <li>Tratar verruga plantar</li>
+          <li>Realizar profilaxia completa</li>
+          <li>Biossegurança aplicada ao dia a dia, colocação de órtese e afiação de instrumentos</li>
+        </ul>
+        <div class="meta">
+          <span>2 meses · 8 dias de curso</span>
+          <span>Das 9h às 15h</span>
+          <span>Entrada de ¥100 mil + 4x</span>
+          <span>Vagas limitadas</span>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/818030438426" target="_blank" rel="noopener">Quero me inscrever</a>
+      </div>
+    </article>
+
+    <article class="course rv">
+      <div class="course-body" style="grid-column:1/-1">
+        <p class="kicker">Curso básico</p>
+        <h3>Domínio dos Pés</h3>
+        <p class="course-price">Consulte valores</p>
+        <ul>
+          <li>Unhas encravadas: técnica e segurança</li>
+          <li>Calosidades: protocolo completo</li>
+          <li>2 tipos de órtese</li>
+          <li>Micose: diagnóstico e tratamento</li>
+        </ul>
+        <div class="meta">
+          <span>Ideal para quem está começando</span>
+          <span>Consulte datas</span>
+        </div>
+        <a class="btn btn-ghost" href="https://wa.me/818030438426" target="_blank" rel="noopener">Saber mais</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="depoimentos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker rv">Depoimentos</p>
+      <h2 class="rv">O que dizem as pacientes</h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep rv"><div class="stars">★★★★★</div><p>"Finalmente encontrei alguém de confiança aqui no Japão. A Val é atenciosa e minha unha encravada foi tratada sem dor."</p><footer><b>M. Tanaka</b>Toyota, Aichi</footer></div>
+      <div class="dep rv"><div class="stars">★★★★★</div><p>"Sofria com micose há meses. Com a Podóloga Val em poucas sessões vi resultado real. Impecável em português."</p><footer><b>R. Nakamura</b>Hamamatsu, Shizuoka</footer></div>
+      <div class="dep rv"><div class="stars">★★★★★</div><p>"Lugar limpo, atendimento de primeira em português. Já indiquei pra toda a família!"</p><footer><b>C. Yamamoto</b>Toyohashi, Aichi</footer></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec final">
+  <div class="wrap">
+    <p class="kicker rv" style="color:var(--gold)">Agende sua consulta</p>
+    <h2 class="rv">Seus pés merecem cuidado de verdade</h2>
+    <p class="rv">Atendimento em português. Uma mensagem é tudo que você precisa.</p>
+    <a class="btn btn-wa rv" href="https://wa.me/818030438426" target="_blank" rel="noopener">Falar com a Podóloga Val</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Podóloga Val · Toyohashi, Aichi, Japão · Foot Care Specialist</span>
+    <span><a href="https://wa.me/818030438426" target="_blank" rel="noopener">080-3043-8426</a> · <a href="https://www.instagram.com/podologaval_" target="_blank" rel="noopener">@podologaval_</a></span>
+    <p class="selo">Site demonstrativo criado pela SatoTech. Esta não é a página oficial da loja.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/818030438426" target="_blank" rel="noopener">Agendar no WhatsApp</a>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* split reveal do título */
+  var h1 = document.querySelector(".split");
+  if(h1 && !reduced){
+    (function splitNodes(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part) return;
+            if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(" ")); return; }
+            var w=document.createElement("span"); w.className="w";
+            var i=document.createElement("i"); i.textContent=part;
+            w.appendChild(i); frag.appendChild(w);
+          });
+          node.replaceChild(frag,n);
+        } else if(n.nodeType===1){ splitNodes(n); }
+      });
+    })(h1);
+    var words = h1.querySelectorAll(".w i");
+    words.forEach(function(el,idx){ el.style.transitionDelay = (idx*70)+"ms"; });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ h1.classList.add("on"); }); });
+  }
+
+  /* letreiro: duplica a faixa pra rolagem contínua */
+  var mq = document.getElementById("mq");
+  if(mq){ mq.innerHTML += mq.innerHTML; }
+
+  /* progresso de leitura */
+  var bar = document.getElementById("progress");
+  function prog(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + "%";
+  }
+  window.addEventListener("scroll", prog, {passive:true}); prog();
+
+  /* tilt 3D suave no cartaz do curso */
+  if(!reduced && window.matchMedia("(pointer: fine)").matches){
+    document.querySelectorAll(".course-img").forEach(function(el){
+      el.classList.add("tilt");
+      el.addEventListener("mousemove", function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left)/r.width - .5;
+        var y = (e.clientY - r.top)/r.height - .5;
+        el.style.transform = "perspective(900px) rotateY("+(x*5)+"deg) rotateX("+(-y*5)+"deg)";
+      });
+      el.addEventListener("mouseleave", function(){ el.style.transform=""; });
+    });
+  }
+
+  /* contadores: terminam no valor exato do texto */
+  function runCount(el){
+    var to = parseInt(el.getAttribute("data-to"),10);
+    if(reduced || isNaN(to)){ el.textContent = to; return; }
+    var t0 = null, dur = 1300;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0)/dur, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(step); else el.textContent = to;
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* reveals endurecidos: nada nasce escondido sem JS */
+  document.documentElement.classList.add("fx");
+  var targets = document.querySelectorAll(".rv, .curtain");
+  function reveal(el){
+    el.classList.add("in");
+    el.querySelectorAll(".count").forEach(runCount);
+    if(el.classList.contains("stat")){}
+  }
+  if(reduced || !("IntersectionObserver" in window)){
+    targets.forEach(reveal);
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ reveal(en.target); io.unobserve(en.target); } });
+    }, {threshold: 0});
+    targets.forEach(function(el){ io.observe(el); });
+    function sweep(){ targets.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0) reveal(el);
+    }); }
+    window.addEventListener("load", sweep);
+    setTimeout(sweep, 1800);
+    setTimeout(sweep, 4000);
+    setTimeout(function(){ targets.forEach(reveal); }, 7000); /* rede final */
+  }
+  document.querySelectorAll(".hero .count").forEach(function(el){
+    if(!el.closest(".rv")) runCount(el);
+  });
+})();
+</script>
+</body>
+</html>
