@@ -176,9 +176,105 @@ html.fx .curtain.in{clip-path:inset(0 0 0 0)}
   .split .w i{transform:none;transition:none}
 }
 </style>
+<style>
+/* abertura cinematográfica: caminho de luz da Podóloga Val */
+#intro{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 38%,#2e4a38 0%,#243b2d 52%,#1a2a20 100%);animation:introBg .5s ease-out both,introOut .6s ease-in 3.55s forwards}
+@keyframes introBg{from{opacity:0}to{opacity:1}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+#intro.intro-out{animation:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+html.intro-off #intro{display:none!important}
+html.intro-lock{overflow:hidden}
+html.intro-lock .split .w i{transform:translateY(110%);transition:none}
+.intro-inner{position:relative;text-align:center;padding:24px 16px}
+.trail{position:relative;width:min(280px,72vw);height:min(310px,37vh);margin:0 auto}
+.intro-thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.intro-thread path{fill:none;stroke:#c9a45f;stroke-width:1.6;stroke-linecap:round;opacity:.55;filter:drop-shadow(0 0 6px rgba(220,184,119,.5));stroke-dasharray:100;stroke-dashoffset:100;animation:threadDraw 1.8s ease .45s forwards}
+@keyframes threadDraw{to{stroke-dashoffset:0}}
+.fp{position:absolute;width:32px;height:auto;opacity:0;animation:fpIn .55s ease-out forwards;animation-delay:var(--dl)}
+@keyframes fpIn{from{opacity:0;transform:translateY(8px) rotate(var(--r)) scaleX(var(--f)) scale(.9);filter:blur(3px) drop-shadow(0 0 4px rgba(220,184,119,.2))}to{opacity:.95;transform:translateY(0) rotate(var(--r)) scaleX(var(--f)) scale(1);filter:blur(0) drop-shadow(0 0 12px rgba(220,184,119,.55))}}
+.intro-brand{position:relative;margin-top:3.2vh;opacity:0;animation:brandIn .85s cubic-bezier(.2,.7,.2,1) 2.15s forwards}
+@keyframes brandIn{from{opacity:0;transform:translateY(14px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+.intro-halo{position:absolute;left:50%;top:44%;width:340px;height:340px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(220,184,119,.20),transparent 65%);pointer-events:none}
+.intro-medal{position:relative;display:inline-flex;align-items:center;justify-content:center;background:#f7f3ec;border-radius:28px;padding:16px 22px;box-shadow:0 0 0 1px rgba(220,184,119,.65),0 0 54px rgba(220,184,119,.38),0 24px 50px rgba(0,0,0,.35)}
+.intro-medal img{height:104px;width:auto}
+.intro-name{position:relative;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(1.7rem,6vw,2.3rem);color:#f7f3ec;margin-top:20px;line-height:1.1}
+.intro-sub{position:relative;font-size:.72rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#dcb877;margin-top:9px;text-indent:.34em}
+@media (prefers-reduced-motion: reduce){
+  #intro{display:none}
+}
+</style>
+
 </head>
 <body>
 <div id="progress"></div>
+
+<div id="intro" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="fpShape" fill="#dcb877"><ellipse cx="45" cy="15" rx="7.5" ry="10" transform="rotate(-18 45 15)"/><ellipse cx="31.5" cy="8.5" rx="5.6" ry="8"/><ellipse cx="20" cy="10.5" rx="5" ry="7"/><ellipse cx="10.5" cy="15.5" rx="4.3" ry="6"/><ellipse cx="4.8" cy="23" rx="3.5" ry="5"/><path d="M33 32 C46 32 54 45 52.6 61 C51.4 75 48 88 42.6 97.5 C38.4 104.8 27.6 104.8 23.4 97.5 C18 88 14.6 75 13.4 61 C12 45 20 32 33 32 Z"/></g></defs></svg>
+  <div class="intro-inner">
+    <div class="trail">
+      <svg class="intro-thread" viewBox="0 0 280 320" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M112 296 C150 285 175 275 168 254 C160 232 118 235 118 213 C118 192 168 195 171 174 C174 153 125 158 123 136 C121 115 165 120 168 97 C170 78 150 72 143 59"/></svg>
+      <svg class="fp" style="left:34%;top:84%;--r:-13deg;--f:1;--dl:.45s" viewBox="0 0 64 110"><use href="#fpShape"/></svg>
+      <svg class="fp" style="left:54%;top:71%;--r:11deg;--f:-1;--dl:.69s" viewBox="0 0 64 110"><use href="#fpShape"/></svg>
+      <svg class="fp" style="left:36%;top:58%;--r:-12deg;--f:1;--dl:.93s" viewBox="0 0 64 110"><use href="#fpShape"/></svg>
+      <svg class="fp" style="left:55%;top:46%;--r:12deg;--f:-1;--dl:1.17s" viewBox="0 0 64 110"><use href="#fpShape"/></svg>
+      <svg class="fp" style="left:38%;top:34%;--r:-11deg;--f:1;--dl:1.41s" viewBox="0 0 64 110"><use href="#fpShape"/></svg>
+      <svg class="fp" style="left:54%;top:22%;--r:11deg;--f:-1;--dl:1.65s" viewBox="0 0 64 110"><use href="#fpShape"/></svg>
+      <svg class="fp" style="left:45%;top:10%;--r:-4deg;--f:1;--dl:1.89s" viewBox="0 0 64 110"><use href="#fpShape"/></svg>
+    </div>
+    <div class="intro-brand">
+      <div class="intro-halo"></div>
+      <div class="intro-medal"><img src="assets/logo.png" alt=""></div>
+      <div class="intro-name">Podóloga Val</div>
+      <div class="intro-sub">Vida em Passos Podologia</div>
+    </div>
+  </div>
+</div>
+<script>
+/* segurança da abertura: independente e mínimo */
+(function(){
+  var root = document.documentElement;
+  try{
+    if(sessionStorage.getItem("valIntroSeen")){ root.classList.add("intro-off"); window.__introSkip = true; }
+  }catch(e){}
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ root.classList.add("intro-off"); window.__introSkip = true; }
+  function kill(){
+    root.classList.remove("intro-lock");
+    root.classList.add("intro-off");
+  }
+  window.__introKill = kill;
+  setTimeout(function(){ if(!window.__introAlive) kill(); }, 2500);
+  setTimeout(kill, 6000);
+})();
+</script>
+<script>
+/* módulo da abertura: isolado, não interfere nos demais efeitos */
+(function(){
+  "use strict";
+  try{
+    window.__introAlive = true;
+    var root = document.documentElement;
+    var intro = document.getElementById("intro");
+    if(!intro) return;
+    if(window.__introSkip || root.classList.contains("intro-off")){ root.classList.add("intro-off"); return; }
+    root.classList.add("intro-lock");
+    try{ sessionStorage.setItem("valIntroSeen","1"); }catch(e){}
+    var done = false;
+    var events = ["pointerdown","click","wheel","touchstart","touchmove","keydown"];
+    function finish(){
+      if(done) return; done = true;
+      root.classList.remove("intro-lock");
+      intro.classList.add("intro-out");
+      setTimeout(function(){ intro.style.display = "none"; }, 650);
+      events.forEach(function(ev){ window.removeEventListener(ev, finish, true); });
+    }
+    events.forEach(function(ev){ window.addEventListener(ev, finish, true); });
+    setTimeout(finish, 3250);
+  }catch(e){
+    document.documentElement.classList.remove("intro-lock");
+  }
+})();
+</script>
+
 
 <header>
   <div class="wrap hbar">
