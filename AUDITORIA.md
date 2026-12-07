@@ -91,3 +91,97 @@ valor final exato (16, 500, 100), cabeçalho que ganha fundo porcelana opaco ao 
 - SHA-256 servido (curl na URL pública) = SHA-256 da cópia validada:
   07785176ea9e5b01a518c407ed859f4052ffa2436356f1d929160d7c283e4eef (42.096 bytes).
 - Nenhum contato com a Val. Nenhum registro no funil.
+
+## Rodada de elevação de movimento e acabamento (07/12/2026)
+
+Ordem do Minoru: subir o nível da página pro degrau da ultra da Izabella e da
+Dani v2, sem mudar a direção de arte nem os fatos. Base: o rebuild acima
+(SHA 07785176). Rodada só de movimento e acabamento.
+
+### O que foi aplicado
+- Hero cinematográfico: Ken Burns contínuo de verdade (26s, escala de 1.03 a
+  1.17 com pan lateral, alternate infinito; não é só na entrada) e grão de
+  filme sutil animado (SVG feTurbulence inline, opacity 0.055) sobre a foto do
+  hero e sobre o retrato. Véu mantido; contraste re-medido (abaixo).
+- Retrato: zoom lento contínuo próprio (24s, escala 1 a 1.09) numa camada
+  interna nova (zoomwrap), sem tocar no transform da cortina da foto.
+- Rolagem suave com inércia: módulo próprio em JS puro (lerp 0.135 sobre a
+  roda do mouse, scrollTo instantâneo por frame). Desliga por completo em
+  prefers-reduced-motion e em toque (só roda com ponteiro fino). Rolagem
+  externa (teclado, barra de rolagem, âncora, salto programático)
+  ressincroniza sem brigar: provado no teste do salto e no clique de âncora.
+- Coreografia entre seções: parallax em camadas com velocidades distintas
+  (conteúdo do hero deriva e esmaece ao sair da tela; o numeral vazado "16"
+  do Sobre a -0.07; as duas fotos do Sobre a -0.03 e +0.05, em profundidades
+  opostas uma da outra).
+- Molduras douradas que se desenham ao entrar: SVG com pathLength, a mesma
+  técnica provada da abertura e SEM vector-effect (o bug conhecido do Chrome
+  não se repete), sobre o retrato e sobre o cartaz do curso Elite; disparam
+  com a classe .in da cortina. Sem JS, a moldura nasce desenhada (o dash só
+  existe sob html.fx).
+- Microdetalhes premium: cursor dourado acessório (anel com perseguição
+  suave + ponto central; o cursor do sistema nunca é escondido; o anel cresce
+  sobre links, botões e no tilt), botões magnéticos nos CTAs (.btn-cta,
+  .btn-whats, .btn-vinho, com retorno limpo ao tirar o mouse), curvas de
+  hover unificadas em cubic-bezier(.22,.8,.28,1) (botões, sublinhado do menu
+  e linhas da tabela) e seleção de texto na cor da marca (já existia na
+  base: vinho sobre porcelana).
+- Abertura: intocada. Regressão completa refeita (abaixo).
+
+### Itens protegidos
+- Diff de texto visível contra a versão anterior: ZERO (171 linhas de texto
+  idênticas na extração sem script/style dos dois arquivos).
+- As 7 tags de imagem byte a byte idênticas (src e alt): nenhuma foto
+  trocada, movida ou removida. Preços, serviços, cursos e o selo intactos.
+- Grep de travessão no HTML final: 0.
+
+### Validação (sobre a cópia local byte a byte idêntica à servida)
+- Teste do salto em 1280, 390 e 360: 43 alvos, 0 presos, 0 com opacidade
+  abaixo de 1; contadores exatos em 16, 500 e 100; overflow horizontal 0;
+  cabeçalho rolado com fundo opaco medido rgba(250,245,236,0.97) e
+  elementFromPoint na faixa do cabeçalho retornando o próprio header. Mesmo
+  resultado na variante SEM o módulo de rolagem suave (página íntegra).
+- Hero em dois momentos do zoom: matriz da foto com escala 1.030 (0,7s) e
+  1.078 (9,7s), com pan (tx e ty mudando junto): zoom contínuo provado, e as
+  duas capturas olhadas.
+- Contraste re-medido em canvas (foto e véus reais compostos, média da
+  região do texto): 1280 com título 16.63 e itálico 10.07; 390 com título
+  16.8 e itálico 10.49. Sem regressão frente aos 17.12 e 10.74 da base e
+  muito acima do piso de 7.
+- Rolagem suave: roda de 1200px amostrada a cada 100ms gerou 10 valores
+  intermediários distintos e pousou exata em 1200. Clique na âncora
+  #valores do menu: scrollY igual ao alvo (dif 0).
+- Parallax medido: hero em scroll 320 com translate de -32px e opacity
+  0.619; Sobre em duas posições com transforms distintos e mudando entre si
+  (fantasma -17.6 para -1.3; foto 1 -11.2 para -3.7; foto 2 +21.6 para +7.9).
+- Molduras: dashoffset do retrato em 70.38px a 1,1s (desenhando) e 0px a
+  3,5s (desenhada); cartaz em 0px ao fim. Capturas olhadas: moldura dourada
+  completa e fina nas duas fotos.
+- Cursor e magnético medidos: anel visível seguindo o mouse (translate
+  301/300.3), classe .sobre ativa sobre o CTA, botão com transform inline
+  de 5.1px sob o cursor e transform limpo depois de sair.
+- Abertura, regressão completa: fases de início, meio, resolução e saída em
+  1280 e 390 (sai sozinha, display none, split do hero ligado, trava
+  removida); dispensa por clique; visita repetida sem abertura;
+  reduced-motion sem abertura e com 0 presos; sem o módulo principal, a rede
+  de segurança e o CSS removem a abertura e o hero fica legível (opacidade
+  1, sem trava de rolagem); sem JS, página inteira legível, molduras
+  desenhadas (dashoffset 0) e nenhum elemento preso. Zero erros de JS em
+  todas as passagens.
+- Capturas olhadas uma a uma: hero nos dois momentos do zoom, página
+  inteira em 1280, 390 e 360, Retrato no meio e no fim do desenho da
+  moldura, e o cartaz do curso Elite.
+- NÃO VERIFICADO: render direto da URL pública no navegador headless desta
+  VM (o túnel bloqueia github.io e o Google Fonts no navegador; nas
+  capturas locais as fontes caem nos substitutos do sistema). A prova no ar
+  é a identidade de SHA-256 entre os bytes servidos via curl e a cópia
+  validada.
+
+### Publicação
+- Rota segura autorizada pelo Minoru para esta pasta: trabalho em /tmp e
+  publicação via API do GitHub (nenhum comando dentro da pasta local sob
+  check).
+- index.html e AUDITORIA.md substituídos no repo smsato80/amostra-val-ultra.
+- SHA-256 servido (curl na URL pública) = SHA-256 da cópia validada:
+  eb32da5696329e6e18cf3da5f541ef5fd61f2ef35cf7027387d9b0e6f60bbb08 (51.171 bytes).
+- Nenhum contato com a Val. Nenhum registro no funil.
